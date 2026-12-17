@@ -43,3 +43,12 @@ SELECT
     COUNTIF(distinct_score_count > 1) AS conflicting_score_orders, 
     ROUND(SAFE_DIVIDE(COUNTIF(distinct_score_count > 1), COUNTIF(total_reviews > 1)) * 100, 2) AS conflict_percentage 
 FROM review_counts;
+
+-- Check if every order has a matching customer 
+SELECT 
+  COUNT(*) AS total_rows,
+  COUNT(DISTINCT o.order_id) AS distinct_orders,
+  COUNTIF (c.customer_id IS NULL) AS unmatched_customers
+FROM `daproject-494616.olist_data.olist_orders` o 
+LEFT JOIN `daproject-494616.olist_data.olist_customers` c
+  ON o.customer_id = c.customer_id
